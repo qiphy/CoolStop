@@ -205,6 +205,7 @@ function prettyFacility(type: FacilityType): string {
 
 function App() {
   const [role, setRole] = useState<Role>("user");
+  const [entryScreen, setEntryScreen] = useState<"splash" | "splash-exit" | "account-selection" | "dashboard">("splash");
   const [theme, setTheme] = useState<"light" | "dark">(
     localStorage.getItem("coolstop-theme") === "dark" ? "dark" : "light",
   );
@@ -237,11 +238,34 @@ function App() {
     setSelectedId(id);
     setSelectionVersion((current) => current + 1);
   };
+  const toggleTheme = () => setTheme((current) => (current === "light" ? "dark" : "light"));
+  const chooseAccount = (accountRole: Role) => {
+    setRole(accountRole);
+    setEntryScreen("dashboard");
+  };
+  const logOut = () => {
+    setShowCreate(false);
+    setCommissioningId(null);
+    setNotice("");
+    setEntryScreen("account-selection");
+  };
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
     localStorage.setItem("coolstop-theme", theme);
   }, [theme]);
+
+  useEffect(() => {
+    if (entryScreen !== "splash") return;
+    const timer = window.setTimeout(() => setEntryScreen("splash-exit"), 1250);
+    return () => window.clearTimeout(timer);
+  }, [entryScreen]);
+
+  useEffect(() => {
+    if (entryScreen !== "splash-exit") return;
+    const timer = window.setTimeout(() => setEntryScreen("account-selection"), 800);
+    return () => window.clearTimeout(timer);
+  }, [entryScreen]);
 
   useEffect(() => {
     let cancelled = false;
@@ -365,6 +389,13 @@ function App() {
     }
   };
 
+  if (entryScreen === "splash" || entryScreen === "splash-exit") {
+    return <SplashScreen isLeaving={entryScreen === "splash-exit"} />;
+  }
+  if (entryScreen === "account-selection") {
+    return <AccountSelectionScreen theme={theme} onToggleTheme={toggleTheme} onSelect={chooseAccount} />;
+  }
+
   return (
     <div className="app-shell">
       <header className="topbar">
@@ -379,27 +410,8 @@ function App() {
           <span className="muted">Selangor, MY</span>
         </div>
         <div className="topbar-actions">
-          <div className="role-switch" aria-label="Choose account view">
-            {(["user", "infrastructure", "operations"] as const).map((value) => (
-              <button
-                type="button"
-                key={value}
-                className={role === value ? "role-option selected" : "role-option"}
-                onClick={() => setRole(value)}
-              >
-                {value === "user" ? "User" : value === "infrastructure" ? "Infrastructure" : "Operations"}
-              </button>
-            ))}
-          </div>
-          <button
-            type="button"
-            className="theme-toggle"
-            onClick={() => setTheme((current) => (current === "light" ? "dark" : "light"))}
-            aria-label={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
-            title={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
-          >
-            {theme === "light" ? "☾" : "☀"}
-          </button>
+          <button type="button" className="button button-outline logout-button" onClick={logOut}>↪ Log out</button>
+          <ThemeToggleButton theme={theme} onToggle={toggleTheme} />
           <span className="avatar" aria-hidden="true">{role === "user" ? "U" : role === "infrastructure" ? "I" : "O"}</span>
         </div>
       </header>
@@ -468,6 +480,79 @@ function App() {
         />
       )}
     </div>
+  );
+}
+
+function ThemeToggleButton({ theme, onToggle }: { theme: "light" | "dark"; onToggle: () => void }) {
+  return (
+    <button
+      type="button"
+      className="theme-toggle"
+      onClick={onToggle}
+      aria-label={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
+      title={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
+    >
+      {theme === "light" ? "☾" : "☀"}
+    </button>
+  );
+}
+
+function SplashScreen({ isLeaving }: { isLeaving: boolean }) {
+  return (
+    <main className={`entry-screen splash-screen${isLeaving ? " is-leaving" : ""}`} aria-label="CoolStop welcome screen">
+      <div className="splash-content">
+        <div className="splash-logo">
+          <span className="brand-mark splash-brand-mark">c</span>
+          <div>
+            <h1 className="splash-wordmark">coolstop<span>.</span></h1>
+            <p>Cooler waits. Clearer journeys.</p>
+          </div>
+        </div>
+        <div className="splash-progress" aria-hidden="true"><span /></div>
+        <p className="splash-status">A cooler journey starts here</p>
+      </div>
+      <footer className="entry-footer">Solar-powered · Rain-fed · Ad-funded</footer>
+    </main>
+  );
+}
+
+function AccountSelectionScreen({ theme, onToggleTheme, onSelect }: {
+  theme: "light" | "dark";
+  onToggleTheme: () => void;
+  onSelect: (role: Role) => void;
+}) {
+  const accounts: { role: Role; label: string; icon: string; description: string }[] = [
+    { role: "user", label: "User", icon: "⌖", description: "Find nearby cooling stops and check comfort readings." },
+    { role: "infrastructure", label: "Infrastructure", icon: "▦", description: "View facility conditions and relevant offers." },
+    { role: "operations", label: "Operations", icon: "⌁", description: "Monitor sites, assess locations, and commission stops." },
+  ];
+
+  return (
+    <main className="entry-screen account-screen">
+      <header className="account-header">
+        <div className="brand" aria-label="CoolStop">
+          <span className="brand-mark">c</span>
+          <span>coolstop<span className="brand-dot">.</span></span>
+        </div>
+        <ThemeToggleButton theme={theme} onToggle={onToggleTheme} />
+      </header>
+      <section className="account-selection">
+        <p className="eyebrow">WELCOME TO COOLSTOP</p>
+        <h1>Choose an account</h1>
+        <p className="account-intro">Select the view that fits what you need to do.</p>
+        <div className="account-choices">
+          {accounts.map((account) => (
+            <button type="button" className={`account-choice account-${account.role}`} key={account.role} onClick={() => onSelect(account.role)}>
+              <span className="account-choice-icon" aria-hidden="true">{account.icon}</span>
+              <span className="account-choice-copy"><strong>{account.label}</strong><small>{account.description}</small></span>
+              <span className="account-choice-arrow" aria-hidden="true">↗</span>
+            </button>
+          ))}
+        </div>
+        <p className="account-demo-note">Demo account views · no sign-in required</p>
+      </section>
+      <footer className="entry-footer">Solar-powered · Rain-fed · Ad-funded</footer>
+    </main>
   );
 }
 
