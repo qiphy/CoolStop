@@ -79,7 +79,7 @@ This is a demo deployment. Every API endpoint is public and unauthenticated, inc
 
 #### Persistent passenger-counter history (Supabase)
 
-Run [`supabase_passenger_counts.sql`](supabase_passenger_counts.sql) in the Supabase project's SQL Editor. In the environment settings for the FastAPI backend (currently `CoolStop.onrender.com` on Render; use the Vercel API service if that is the deployed backend), set `SUPABASE_URL` to the project URL and `SUPABASE_SERVICE_ROLE_KEY` to that project's service-role secret, then redeploy the backend. Never use a `VITE_` prefix for the service-role key and never expose it in browser code. The key is server-only and grants broad database access. Keep RLS enabled and do not add public or authenticated-user policies for these tables unless the access model is redesigned.
+Run [`supabase_passenger_counts.sql`](supabase_passenger_counts.sql) in the Supabase project's SQL Editor. In the environment settings for the FastAPI backend (currently `https://coolstop-three.vercel.app`), set `SUPABASE_URL` to the project URL and `SUPABASE_SERVICE_ROLE_KEY` to that project's service-role secret, then redeploy the backend. Never use a `VITE_` prefix for the service-role key and never expose it in browser code. The key is server-only and grants broad database access. Keep RLS enabled and do not add public or authenticated-user policies for these tables unless the access model is redesigned.
 
 When the webcam counter starts, it opens a session and stores an initial snapshot, then stores a snapshot when counts change and at least every 30 seconds; stopping saves a final snapshot and closes the session. Operations displays recent sessions and their latest counts. Only aggregate numbers and timestamps are uploaded; video remains in the browser. The existing `/passenger-counts` endpoint still provides the latest per-camera report. Local development uses SQLite; without Supabase configured, the website warns that persistent history is unavailable. Session history is retained until you delete it from Supabase.
 
@@ -151,7 +151,7 @@ python arduino_serial_bridge.py --port /dev/cu.usbmodem1101 --api-url http://127
 
 Replace the example port with the Uno's port shown in Arduino IDE (**Tools > Port**); macOS ports commonly begin `/dev/cu.usbmodem`, Windows ports look like `COM3`, and Linux ports commonly look like `/dev/ttyACM0`. The bridge also accepts `SERIAL_PORT`, `TELEMETRY_URL`, and `DEVICE_ID` environment variables. Close Arduino IDE's Serial Monitor before running the bridge because only one process can use the serial port at a time. Stop it with Ctrl+C.
 
-For a hosted API, pass its full telemetry endpoint using `--api-url`, for example `https://your-api.example/telemetry`. The API must be reachable from the computer running the bridge, and the frontend must point at that same backend to display its readings. This demo API has no authentication; do not expose it publicly without adding authentication and deployment safeguards. The bridge sends temperature and humidity; water level, power, and cooler state are stored as `null` and shown as not reported, rather than fabricated.
+For the current hosted API, the bridge defaults to `https://coolstop-three.vercel.app/api/telemetry`; pass `--api-url` or set `TELEMETRY_URL` to override it. The API must be reachable from the computer running the bridge, and the frontend must point at that same backend to display its readings. This demo API has no authentication; do not expose it publicly without adding authentication and deployment safeguards. The bridge sends temperature and humidity; water level, power, and cooler state are stored as `null` and shown as not reported, rather than fabricated.
 
 ## Arduino solar-panel voltage on the dashboard
 
@@ -161,7 +161,7 @@ Upload the solar sketch, close Arduino IDE's Serial Monitor, then run the bridge
 
 ```bash
 python -m pip install -r requirements-arduino.txt
-python arduino_serial_bridge.py --port /dev/cu.usbmodem1101 --baud 9600 --api-url https://your-api.example/telemetry --device-id USJ7
+python arduino_serial_bridge.py --port /dev/cu.usbmodem1101 --baud 9600 --device-id USJ7
 ```
 
 For local FastAPI, replace the API URL with `http://127.0.0.1:8000/telemetry`. The frontend must use the same backend, and both backend and frontend need deployment for the hosted dashboard to receive and display the new readings. The bridge retains its 115200 baud default for the existing SHT31/StopSense sketches; pass `--baud 9600` for this solar sketch.
@@ -176,7 +176,7 @@ In Arduino IDE, select either an ESP32 board or Uno and its USB port, install **
 
 ```bash
 python -m pip install -r requirements-arduino.txt
-python arduino_serial_bridge.py --port /dev/cu.usbserial-0001 --api-url https://CoolStop.onrender.com/telemetry --device-id USJ7
+python arduino_serial_bridge.py --port /dev/cu.usbserial-0001 --device-id USJ7
 ```
 
 Replace the sample port with the board's USB port shown in Arduino IDE. Keep the computer and internet connection available while the bridge runs. The StopSense frontend must use that same backend URL to display incoming readings. The backend's public demo API has no authentication, so use only its intended demo deployment; do not expose a new API publicly without authentication and deployment safeguards.

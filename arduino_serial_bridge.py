@@ -12,7 +12,7 @@ import certifi
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
-DEFAULT_API_URL = os.environ.get("TELEMETRY_URL", "http://127.0.0.1:8000/telemetry")
+DEFAULT_API_URL = os.environ.get("TELEMETRY_URL", "https://coolstop-three.vercel.app/api/telemetry")
 DEFAULT_DEVICE_ID = os.environ.get("DEVICE_ID", "arduino-sht31-01")
 TLS_CONTEXT = ssl.create_default_context(cafile=certifi.where())
 SOLAR_VOLTAGE_PATTERN = re.compile(r"Solar Panel Voltage:\s*([+-]?(?:\d+(?:\.\d*)?|\.\d+))\s*V", re.IGNORECASE)

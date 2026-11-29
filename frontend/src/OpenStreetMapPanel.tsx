@@ -55,9 +55,9 @@ function stopMarkerIcon(facilityType: Stop["facility_type"]): string {
     return `<svg viewBox="0 0 64 64" aria-hidden="true">
       <ellipse cx="32" cy="55" rx="22" ry="5" fill="#302b21" opacity=".18"/>
       <path d="M17 25v23m30-23v23M25 29v23m14-23v23" stroke="#647064" stroke-width="3"/>
-      <path d="M8 20 32 7l24 13-24 13z" fill="#ffc15a"/>
-      <path d="m8 20 24 13v6L8 26z" fill="#d98312"/>
-      <path d="m32 33 24-13v6L32 39z" fill="#f49a1b"/>
+      <path d="M8 20 32 7l24 13-24 13z" fill="#ff8a24"/>
+      <path d="m8 20 24 13v6L8 26z" fill="#e83d32"/>
+      <path d="m32 33 24-13v6L32 39z" fill="#f05236"/>
       <path d="m23 15 18-1 7 4-18 2z" fill="#377b68"/>
       <path d="m27 16 1 5m5-6 1 4m5-5 1 4" stroke="#bce3ce" stroke-width="1"/>
       <path d="M16 49h32" stroke="#485247" stroke-width="2"/>
@@ -66,9 +66,9 @@ function stopMarkerIcon(facilityType: Stop["facility_type"]): string {
   return `<svg viewBox="0 0 64 64" aria-hidden="true">
     <ellipse cx="32" cy="55" rx="20" ry="5" fill="#302b21" opacity=".18"/>
     <path d="M46 15v36" stroke="#43806e" stroke-width="3"/>
-    <path d="m38 11 8-4 9 5-8 5z" fill="#ffc15a"/>
-    <path d="m38 11 9 5v8l-9-5z" fill="#d98312"/>
-    <path d="m47 16 8-4v8l-8 4z" fill="#f49a1b"/>
+    <path d="m38 11 8-4 9 5-8 5z" fill="#ff8a24"/>
+    <path d="m38 11 9 5v8l-9-5z" fill="#e83d32"/>
+    <path d="m47 16 8-4v8l-8 4z" fill="#f05236"/>
     <path d="M13 38 29 30l17 9-16 9z" fill="#c18a4d"/>
     <path d="m13 38 17 10v4L13 42z" fill="#896035"/>
     <path d="m30 48 16-9v4l-16 9z" fill="#a8733d"/>
@@ -152,7 +152,7 @@ export default function OpenStreetMapPanel({
           source: STOPS_SOURCE,
           paint: {
             "circle-radius": ["case", ["boolean", ["get", "selected"], false], 17, 13],
-            "circle-color": "#f89f1a",
+            "circle-color": "#f05236",
             "circle-opacity": 0.24,
             "circle-blur": 0.45,
           },
@@ -166,7 +166,7 @@ export default function OpenStreetMapPanel({
           source: STOPS_SOURCE,
           paint: {
             "circle-radius": ["case", ["boolean", ["get", "selected"], false], 9, 7],
-            "circle-color": "#f89f1a",
+            "circle-color": "#f05236",
             "circle-stroke-color": "#fffaf1",
             "circle-stroke-width": 2.5,
           },
@@ -202,7 +202,7 @@ export default function OpenStreetMapPanel({
           source: LOCATION_SOURCE,
           paint: {
             "circle-radius": 12,
-            "circle-color": selectionMode ? "#f89f1a" : "#4386d2",
+            "circle-color": selectionMode ? "#f05236" : "#4386d2",
             "circle-opacity": 0.2,
           },
         },
@@ -215,7 +215,7 @@ export default function OpenStreetMapPanel({
           source: LOCATION_SOURCE,
           paint: {
             "circle-radius": 5,
-            "circle-color": selectionMode ? "#f89f1a" : "#4386d2",
+            "circle-color": selectionMode ? "#f05236" : "#4386d2",
             "circle-stroke-color": "#ffffff",
             "circle-stroke-width": 2,
           },
