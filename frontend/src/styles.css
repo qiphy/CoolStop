@@ -17,6 +17,7 @@
   --accent-gradient: linear-gradient(115deg, #e83d32 0%, #f05236 52%, #ff8a24 100%);
   --accent-ink: #120807;
   --accent-shadow: 0 8px 20px rgb(224 63 45 / 22%);
+  --table-header-gradient: linear-gradient(110deg, #fae4dc 0%, #fff0e7 100%);
   --mint: #5fd39a;
   --mint-dark: #21744b;
   --blue: #76a9d8;
@@ -424,7 +425,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   color: var(--accent-ink);
 }
 .comfort-sun { background: var(--accent-gradient); }
-.ops-table-head { background: var(--accent-gradient); color: var(--accent-ink); }
+.ops-table-head { background: var(--table-header-gradient); color: var(--ink); }
 .map-3d-button.active { background: var(--accent-gradient) !important; color: var(--accent-ink) !important; }
 .model-view-switch button[aria-pressed="true"] { background: var(--accent-gradient); color: var(--accent-ink); }
 .stop-model-marker.selected svg { filter: drop-shadow(0 0 5px var(--orange)) drop-shadow(0 2px 2px rgb(34 31 25 / 28%)); }
