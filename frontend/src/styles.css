@@ -81,7 +81,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .faq-section > h2 { margin: 0; padding: 20px 0; border-bottom: 1px solid var(--line); font: 700 18px/1.35 "Manrope", sans-serif; letter-spacing: -.45px; }
 .faq-list { display: grid; }
 .faq-item { padding: 14px 0; border-top: 1px solid var(--line); }
-.faq-item:first-child { padding-top: 0; border-top: 0; }
+.faq-item:first-child { padding-top: 14px; border-top: 0; }
 .faq-item:last-child { padding-bottom: 0; }
 .faq-item summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 0; font: 700 12px/1.5 "Manrope", sans-serif; cursor: pointer; list-style: none; }
 .faq-item summary::-webkit-details-marker { display: none; }
