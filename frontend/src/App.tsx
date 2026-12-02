@@ -359,6 +359,7 @@ function App() {
   useEffect(() => {
     let cancelled = false;
     let loadedAtLeastOnce = false;
+    let autoSelectedLiveStop = false;
     let refreshTimeout: number | undefined;
     const load = async () => {
       try {
@@ -379,7 +380,7 @@ function App() {
         setInfrastructures(items);
         setUsingDemoData(merged.length === 0);
         setApiStatus("connected");
-        if (!loadedAtLeastOnce) {
+        if (!autoSelectedLiveStop) {
           const liveStop = items.find(
             (item) =>
               telemetryResult.items.some((reading) => reading.device_id === item.stop_id) ||
@@ -387,6 +388,7 @@ function App() {
           );
           if (liveStop) {
             setSelectedId((current) => current === "demo-subang" ? liveStop.id : current);
+            autoSelectedLiveStop = true;
           }
         }
         loadedAtLeastOnce = true;

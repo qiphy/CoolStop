@@ -146,12 +146,12 @@ Install the serial bridge dependencies and start FastAPI as described above. In 
 
 ```bash
 python -m pip install -r requirements-arduino.txt
-python arduino_serial_bridge.py --port /dev/cu.usbmodem1101 --api-url http://127.0.0.1:8000/telemetry --device-id USJ7
+python arduino_serial_bridge.py --port /dev/cu.usbmodem1101 --api-url http://127.0.0.1:8000/telemetry --device-id "Elmina Lakeside Mall"
 ```
 
 Replace the example port with the Uno's port shown in Arduino IDE (**Tools > Port**); macOS ports commonly begin `/dev/cu.usbmodem`, Windows ports look like `COM3`, and Linux ports commonly look like `/dev/ttyACM0`. The bridge also accepts `SERIAL_PORT`, `TELEMETRY_URL`, and `DEVICE_ID` environment variables. Close Arduino IDE's Serial Monitor before running the bridge because only one process can use the serial port at a time. Stop it with Ctrl+C.
 
-For the current hosted API, the bridge defaults to `https://coolstop-three.vercel.app/api/telemetry`; pass `--api-url` or set `TELEMETRY_URL` to override it. The API must be reachable from the computer running the bridge, and the frontend must point at that same backend to display its readings. The frontend refreshes sensor and solar readings every five seconds and matches each reading's `device_id` to a stop's `stop_id`. When no infrastructure is registered, the built-in USJ7 stop can display readings sent with `--device-id USJ7`; for a custom device ID, register a stop with the same `stop_id`. This demo API has no authentication; do not expose it publicly without adding authentication and deployment safeguards. The bridge sends temperature and humidity; water level, power, and cooler state are stored as `null` and shown as not reported, rather than fabricated.
+For the current hosted API, the bridge defaults to `https://coolstop-three.vercel.app/api/telemetry`; pass `--api-url` or set `TELEMETRY_URL` to override it. The bridge's default device ID is `Elmina Lakeside Mall`, matching the built-in Elmina stop. The frontend refreshes sensor and solar readings every five seconds and matches each reading's `device_id` to a stop's `stop_id`. For a custom device ID, register a stop with the same `stop_id`. This demo API has no authentication; do not expose it publicly without adding authentication and deployment safeguards. The bridge sends temperature and humidity; water level, power, and cooler state are stored as `null` and shown as not reported, rather than fabricated.
 
 ## Arduino solar-panel voltage on the dashboard
 
@@ -161,7 +161,7 @@ Upload the solar sketch, close Arduino IDE's Serial Monitor, then run the bridge
 
 ```bash
 python -m pip install -r requirements-arduino.txt
-python arduino_serial_bridge.py --port /dev/cu.usbmodem1101 --baud 9600 --device-id USJ7
+python arduino_serial_bridge.py --port /dev/cu.usbmodem1101 --baud 9600 --device-id "Elmina Lakeside Mall"
 ```
 
 For local FastAPI, replace the API URL with `http://127.0.0.1:8000/telemetry`. The frontend must use the same backend, and both backend and frontend need deployment for the hosted dashboard to receive and display the new readings. The bridge retains its 115200 baud default for the existing SHT31/StopSense sketches; pass `--baud 9600` for this solar sketch.
@@ -176,7 +176,7 @@ In Arduino IDE, select either an ESP32 board or Uno and its USB port, install **
 
 ```bash
 python -m pip install -r requirements-arduino.txt
-python arduino_serial_bridge.py --port /dev/cu.usbserial-0001 --device-id USJ7
+python arduino_serial_bridge.py --port /dev/cu.usbserial-0001 --device-id "Elmina Lakeside Mall"
 ```
 
 Replace the sample port with the board's USB port shown in Arduino IDE. Keep the computer and internet connection available while the bridge runs. The StopSense frontend must use that same backend URL to display incoming readings. The backend's public demo API has no authentication, so use only its intended demo deployment; do not expose a new API publicly without authentication and deployment safeguards.
