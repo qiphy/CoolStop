@@ -96,7 +96,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .logout-button { padding: 8px 11px; font-size: 10px; white-space: nowrap; }
 .entry-screen { position: relative; display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; padding: 24px clamp(20px, 5vw, 64px); overflow: hidden; background: radial-gradient(ellipse at 50% 40%, var(--surface-cream) 0%, var(--page) 66%); color: var(--ink); }
 .splash-screen { align-items: center; justify-content: center; text-align: center; }
-.splash-actions { position: absolute; z-index: 2; top: 24px; right: clamp(20px, 5vw, 64px); display: flex; align-items: center; gap: 10px; }
 .splash-content { display: flex; flex-direction: column; align-items: center; gap: clamp(18px, 3vw, 30px); width: min(100%, 1020px); padding: clamp(22px, 4vw, 40px); border: 1px solid var(--line); border-radius: 26px; background: var(--surface); box-shadow: var(--shadow); animation: entry-content-enter .55s cubic-bezier(.22, .61, .36, 1) both; transform-origin: center; }
 .splash-screen.is-leaving .splash-content { pointer-events: none; animation: splash-card-leave .8s cubic-bezier(.62, 0, .78, .25) both; }
 .splash-screen.is-leaving .entry-footer { animation: splash-fade-out .35s ease-out both; }

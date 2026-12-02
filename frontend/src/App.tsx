@@ -536,7 +536,7 @@ function App() {
   };
 
   if (entryScreen === "splash" || entryScreen === "splash-exit") {
-    return <SplashScreen isLeaving={entryScreen === "splash-exit"} theme={theme} onToggleTheme={toggleTheme} />;
+    return <SplashScreen isLeaving={entryScreen === "splash-exit"} />;
   }
   if (entryScreen === "account-selection") {
     return <AccountSelectionScreen theme={theme} onToggleTheme={toggleTheme} onOpenFaq={openFaq} onSelect={chooseAccount} />;
@@ -669,16 +669,11 @@ function ThemeToggleButton({ theme, onToggle }: { theme: "light" | "dark"; onTog
   );
 }
 
-function SplashScreen({ isLeaving, theme, onToggleTheme }: {
+function SplashScreen({ isLeaving }: {
   isLeaving: boolean;
-  theme: "light" | "dark";
-  onToggleTheme: () => void;
 }) {
   return (
     <main className={`entry-screen splash-screen${isLeaving ? " is-leaving" : ""}`} aria-label="CoolStop welcome screen">
-      <div className="splash-actions">
-        <ThemeToggleButton theme={theme} onToggle={onToggleTheme} />
-      </div>
       <div className="splash-content">
         <p className="splash-kicker"><span /> A COOLER KIND OF OUTDOOR SHELTER</p>
         <div className="splash-hero">
