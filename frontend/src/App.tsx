@@ -642,7 +642,7 @@ function SplashScreen({ isLeaving }: { isLeaving: boolean }) {
   return (
     <main className={`entry-screen splash-screen${isLeaving ? " is-leaving" : ""}`} aria-label="CoolStop welcome screen">
       <div className="splash-content">
-        <p className="splash-kicker"><span /> A COOLER KIND OF BUS STOP</p>
+        <p className="splash-kicker"><span /> A COOLER KIND OF OUTDOOR SHELTER</p>
         <div className="splash-hero">
           <InteractiveShelterModel variant="splash" />
           <div className="splash-copy">
