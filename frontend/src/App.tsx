@@ -536,7 +536,7 @@ function App() {
   };
 
   if (entryScreen === "splash" || entryScreen === "splash-exit") {
-    return <SplashScreen isLeaving={entryScreen === "splash-exit"} theme={theme} onToggleTheme={toggleTheme} onOpenFaq={openFaq} />;
+    return <SplashScreen isLeaving={entryScreen === "splash-exit"} theme={theme} onToggleTheme={toggleTheme} />;
   }
   if (entryScreen === "account-selection") {
     return <AccountSelectionScreen theme={theme} onToggleTheme={toggleTheme} onOpenFaq={openFaq} onSelect={chooseAccount} />;
@@ -669,16 +669,14 @@ function ThemeToggleButton({ theme, onToggle }: { theme: "light" | "dark"; onTog
   );
 }
 
-function SplashScreen({ isLeaving, theme, onToggleTheme, onOpenFaq }: {
+function SplashScreen({ isLeaving, theme, onToggleTheme }: {
   isLeaving: boolean;
   theme: "light" | "dark";
   onToggleTheme: () => void;
-  onOpenFaq: () => void;
 }) {
   return (
     <main className={`entry-screen splash-screen${isLeaving ? " is-leaving" : ""}`} aria-label="CoolStop welcome screen">
       <div className="splash-actions">
-        <FaqLink onClick={onOpenFaq} />
         <ThemeToggleButton theme={theme} onToggle={onToggleTheme} />
       </div>
       <div className="splash-content">
