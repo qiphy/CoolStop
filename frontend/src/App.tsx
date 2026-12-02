@@ -54,6 +54,8 @@ type Telemetry = {
   timestamp: string;
 };
 type Solar = { solar_voltage_v: number; solar_status: string; timestamp: string };
+type DeviceTelemetry = Telemetry & { device_id: string };
+type DeviceSolar = Solar & { device_id: string };
 type Infrastructure = {
   id: string;
   name: string;
@@ -207,6 +209,31 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null;
 }
 
+function latestByDevice<T extends { device_id: string; timestamp: string }>(readings: T[]): Map<string, T> {
+  const latest = new Map<string, T>();
+  for (const reading of readings) {
+    const current = latest.get(reading.device_id);
+    if (!current || Date.parse(reading.timestamp) >= Date.parse(current.timestamp)) {
+      latest.set(reading.device_id, reading);
+    }
+  }
+  return latest;
+}
+
+function withLiveReadings(
+  items: Infrastructure[],
+  telemetryReadings: DeviceTelemetry[],
+  solarReadings: DeviceSolar[],
+): Infrastructure[] {
+  const telemetryByDevice = latestByDevice(telemetryReadings);
+  const solarByDevice = latestByDevice(solarReadings);
+  return items.map((item) => ({
+    ...item,
+    telemetry: telemetryByDevice.get(item.stop_id) ?? item.telemetry,
+    solar: solarByDevice.get(item.stop_id) ?? item.solar,
+  }));
+}
+
 function readLocalInfrastructure(): Infrastructure[] {
   try {
     const stored: unknown = JSON.parse(localStorage.getItem("coolstop-infrastructure") ?? "[]");
@@ -331,28 +358,55 @@ function App() {
 
   useEffect(() => {
     let cancelled = false;
+    let loadedAtLeastOnce = false;
+    let refreshTimeout: number | undefined;
     const load = async () => {
       try {
-        const result = await request<{ items: Infrastructure[] }>("/infrastructures");
+        const [infrastructureResult, telemetryResult, solarResult] = await Promise.all([
+          request<{ items: Infrastructure[] }>("/infrastructures"),
+          request<{ items: DeviceTelemetry[] }>("/telemetry?limit=500"),
+          request<{ items: DeviceSolar[] }>("/telemetry/solar?limit=500"),
+        ]);
         if (cancelled) return;
-        const remoteItems = withDeploymentEvidence(result.items);
+        const remoteItems = withDeploymentEvidence(infrastructureResult.items);
         const localItems = withDeploymentEvidence(readLocalInfrastructure());
         const merged = [...remoteItems, ...localItems.filter((local) => !remoteItems.some((remote) => remote.id === local.id))];
-        setInfrastructures(merged.length ? merged : demoInfrastructure);
+        const items = withLiveReadings(
+          merged.length ? merged : demoInfrastructure,
+          telemetryResult.items,
+          solarResult.items,
+        );
+        setInfrastructures(items);
         setUsingDemoData(merged.length === 0);
         setApiStatus("connected");
+        if (!loadedAtLeastOnce) {
+          const liveStop = items.find(
+            (item) =>
+              telemetryResult.items.some((reading) => reading.device_id === item.stop_id) ||
+              solarResult.items.some((reading) => reading.device_id === item.stop_id),
+          );
+          if (liveStop) {
+            setSelectedId((current) => current === "demo-subang" ? liveStop.id : current);
+          }
+        }
+        loadedAtLeastOnce = true;
       } catch {
         if (cancelled) return;
-        const localItems = withDeploymentEvidence(readLocalInfrastructure());
-        const merged = [...localItems, ...demoInfrastructure.filter((demo) => !localItems.some((local) => local.id === demo.id))];
-        setInfrastructures(merged);
-        setUsingDemoData(true);
+        if (!loadedAtLeastOnce) {
+          const localItems = withDeploymentEvidence(readLocalInfrastructure());
+          const merged = [...localItems, ...demoInfrastructure.filter((demo) => !localItems.some((local) => local.id === demo.id))];
+          setInfrastructures(merged);
+          setUsingDemoData(true);
+        }
         setApiStatus("offline");
+      } finally {
+        if (!cancelled) refreshTimeout = window.setTimeout(() => void load(), 5000);
       }
     };
     void load();
     return () => {
       cancelled = true;
+      if (refreshTimeout !== undefined) window.clearTimeout(refreshTimeout);
     };
   }, []);
 
@@ -502,7 +556,7 @@ function App() {
         {(apiStatus === "offline" || usingDemoData) && (
           <div className="demo-banner">
             <span className="banner-icon">i</span>
-            <span>{apiStatus === "offline" ? "Preview mode · showing sample stops. Start the CoolStop API to sync live infrastructure and sensor data." : "Preview mode · no infrastructure is registered yet, so sample stops are shown."}</span>
+            <span>{apiStatus === "offline" ? "Preview mode · showing sample stops. Start the CoolStop API to sync live infrastructure and sensor data." : "Preview locations · no infrastructure is registered yet; sensor readings still appear when a device ID matches a sample stop."}</span>
           </div>
         )}
         {notice && <div className="notice-banner" role="status">{notice}<button type="button" onClick={() => setNotice("")}>Dismiss</button></div>}
