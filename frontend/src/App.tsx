@@ -346,7 +346,7 @@ function App() {
 
   useEffect(() => {
     if (entryScreen !== "splash") return;
-    const timer = window.setTimeout(() => setEntryScreen("splash-exit"), 1250);
+    const timer = window.setTimeout(() => setEntryScreen("splash-exit"), 2800);
     return () => window.clearTimeout(timer);
   }, [entryScreen]);
 
@@ -642,15 +642,25 @@ function SplashScreen({ isLeaving }: { isLeaving: boolean }) {
   return (
     <main className={`entry-screen splash-screen${isLeaving ? " is-leaving" : ""}`} aria-label="CoolStop welcome screen">
       <div className="splash-content">
-        <div className="splash-logo">
-          <span className="brand-mark splash-brand-mark">c</span>
-          <div>
-            <h1 className="splash-wordmark">coolstop<span>.</span></h1>
-            <p>Cooler waits. Clearer journeys.</p>
+        <p className="splash-kicker"><span /> A COOLER KIND OF BUS STOP</p>
+        <div className="splash-hero">
+          <InteractiveShelterModel variant="splash" />
+          <div className="splash-copy">
+            <div className="splash-logo">
+              <span className="brand-mark splash-brand-mark">c</span>
+              <div>
+                <h1 className="splash-wordmark">coolstop<span>.</span></h1>
+                <p>Cooler waits. Clearer journeys.</p>
+              </div>
+            </div>
+            <p className="splash-description">A little shade, a breath of cool air, and a better journey — right where you need it.</p>
+            <div className="splash-features"><span>☀ Solar-powered</span><span>✳ Naturally cooled</span></div>
           </div>
         </div>
-        <div className="splash-progress" aria-hidden="true"><span /></div>
-        <p className="splash-status">A cooler journey starts here</p>
+        <div className="splash-bottom">
+          <div className="splash-progress" aria-hidden="true"><span /></div>
+          <p className="splash-status">A cooler journey starts here</p>
+        </div>
       </div>
       <footer className="entry-footer">Solar-powered · Rain-fed · Ad-funded</footer>
     </main>
@@ -783,7 +793,7 @@ function SelectedStopCard({ item, distance }: { item?: Infrastructure; distance:
   );
 }
 
-function InteractiveShelterModel() {
+function InteractiveShelterModel({ variant = "dashboard" }: { variant?: "dashboard" | "splash" }) {
   const [showCoolingSystem, setShowCoolingSystem] = useState(false);
   const [modelReady, setModelReady] = useState(false);
   const [modelError, setModelError] = useState("");
@@ -803,8 +813,11 @@ function InteractiveShelterModel() {
         const stage = stageRef.current;
         const scene = new THREE.Scene();
         const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
+        const cameraTarget = new THREE.Vector3(0, 1.45, 0);
         camera.position.set(6.5, 5.8, 9);
-        camera.lookAt(0, 1.45, 0);
+        camera.lookAt(cameraTarget);
+        const cameraOffset = camera.position.clone().sub(cameraTarget);
+        const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
         const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
         renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -823,6 +836,7 @@ function InteractiveShelterModel() {
 
         const model = new THREE.Group();
         model.rotation.y = 0;
+        model.scale.setScalar(variant === "splash" && !reduceMotion ? 0.01 : 1);
         scene.add(model);
         modelRef.current = model;
 
@@ -1015,7 +1029,24 @@ function InteractiveShelterModel() {
         };
         resize();
         window.addEventListener("resize", resize);
-        renderer.setAnimationLoop(() => renderer.render(scene, camera));
+        let animationTime = 0;
+        let previousFrameTime: number | null = null;
+        renderer.setAnimationLoop((time) => {
+          if (variant === "splash" && !reduceMotion) {
+            const delta = previousFrameTime === null ? 0 : Math.min((time - previousFrameTime) / 1000, 0.05);
+            previousFrameTime = time;
+            animationTime += delta;
+            const entranceProgress = Math.min(animationTime / 0.65, 1);
+            model.scale.setScalar(0.01 + 0.99 * (1 - (1 - entranceProgress) ** 3));
+            if (!drag.current) {
+              model.rotation.y += delta * 0.72;
+              const zoom = 1 - 0.08 * (0.5 - 0.5 * Math.cos(animationTime * 1.35));
+              camera.position.copy(cameraTarget).addScaledVector(cameraOffset, zoom);
+              camera.lookAt(cameraTarget);
+            }
+          }
+          renderer.render(scene, camera);
+        });
         setModelReady(true);
 
         dispose = () => {
@@ -1050,7 +1081,7 @@ function InteractiveShelterModel() {
       cancelled = true;
       dispose();
     };
-  }, []);
+  }, [variant]);
 
   useEffect(() => {
     showCoolingSystemRef.current = showCoolingSystem;
@@ -1078,14 +1109,16 @@ function InteractiveShelterModel() {
   };
 
   return (
-    <div className={`infra-summary-art ${showCoolingSystem ? "system-view" : ""}`}>
-      <div className="model-toolbar">
-        <div className="model-view-switch" role="group" aria-label="Model view">
-          <button type="button" aria-pressed={!showCoolingSystem} onClick={() => setShowCoolingSystem(false)}>Exterior</button>
-          <button type="button" aria-pressed={showCoolingSystem} onClick={() => setShowCoolingSystem(true)}>Cooling system</button>
+    <div className={`infra-summary-art ${variant === "splash" ? "splash-model-art" : ""}${showCoolingSystem ? " system-view" : ""}`}>
+      {variant === "dashboard" && (
+        <div className="model-toolbar">
+          <div className="model-view-switch" role="group" aria-label="Model view">
+            <button type="button" aria-pressed={!showCoolingSystem} onClick={() => setShowCoolingSystem(false)}>Exterior</button>
+            <button type="button" aria-pressed={showCoolingSystem} onClick={() => setShowCoolingSystem(true)}>Cooling system</button>
+          </div>
+          <span className="model-concept-label">ILLUSTRATIVE MODEL</span>
         </div>
-        <span className="model-concept-label">ILLUSTRATIVE MODEL</span>
-      </div>
+      )}
       <div
         ref={stageRef}
         className="model-stage"
@@ -1096,18 +1129,20 @@ function InteractiveShelterModel() {
         onPointerUp={stopDrag}
         onPointerCancel={stopDrag}
       >
-        {!modelReady && !modelError && <span className="model-loading">Loading 3D model…</span>}
+        {!modelReady && !modelError && <span className="model-loading">Loading 3D shelter…</span>}
         {modelError && <span className="model-error" role="alert">3D model unavailable: {modelError}</span>}
-        <div className="model-sun">☼</div>
+        {variant === "dashboard" && <div className="model-sun">☼</div>}
         <div className="model-system-note">{showCoolingSystem ? "Solar roof · evaporative pads · fans · water tank" : "Solar-powered, open-air cooling shelter"}</div>
       </div>
-      <div className="model-controls">
-        <span>Drag to rotate</span>
-        <div>
-          <button type="button" aria-label="Rotate shelter left" onClick={() => rotateModel(-Math.PI / 6)}>↶</button>
-          <button type="button" aria-label="Rotate shelter right" onClick={() => rotateModel(Math.PI / 6)}>↷</button>
+      {variant === "dashboard" && (
+        <div className="model-controls">
+          <span>Drag to rotate</span>
+          <div>
+            <button type="button" aria-label="Rotate shelter left" onClick={() => rotateModel(-Math.PI / 6)}>↶</button>
+            <button type="button" aria-label="Rotate shelter right" onClick={() => rotateModel(Math.PI / 6)}>↷</button>
+          </div>
         </div>
-      </div>
+      )}
     </div>
   );
 }
