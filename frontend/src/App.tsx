@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Group, Material, MeshStandardMaterialParameters, Object3D } from "three";
 import OpenStreetMapPanel from "./OpenStreetMapPanel";
+import FaqPage, { FaqLink } from "./FaqPage";
 
 const API_BASE = import.meta.env.VITE_API_URL ?? "http://127.0.0.1:8000";
 const ELMINA_CENTER: Coords = { latitude: 3.180368, longitude: 101.517298 };
@@ -294,7 +295,8 @@ function prettyFacility(type: FacilityType): string {
 
 function App() {
   const [role, setRole] = useState<Role>("user");
-  const [entryScreen, setEntryScreen] = useState<"splash" | "splash-exit" | "account-selection" | "dashboard">("splash");
+  const [entryScreen, setEntryScreen] = useState<"splash" | "splash-exit" | "account-selection" | "dashboard" | "faq">("splash");
+  const [faqReturnScreen, setFaqReturnScreen] = useState<"account-selection" | "dashboard">("account-selection");
   const [theme, setTheme] = useState<"light" | "dark">(
     localStorage.getItem("coolstop-theme") === "dark" ? "dark" : "light",
   );
@@ -328,6 +330,12 @@ function App() {
     setSelectionVersion((current) => current + 1);
   };
   const toggleTheme = () => setTheme((current) => (current === "light" ? "dark" : "light"));
+  const openFaq = () => {
+    if (entryScreen === "faq") return;
+    setFaqReturnScreen(entryScreen === "dashboard" ? "dashboard" : "account-selection");
+    setEntryScreen("faq");
+  };
+  const closeFaq = () => setEntryScreen(faqReturnScreen);
   const chooseAccount = (accountRole: Role) => {
     setRole(accountRole);
     setEntryScreen("dashboard");
@@ -528,10 +536,32 @@ function App() {
   };
 
   if (entryScreen === "splash" || entryScreen === "splash-exit") {
-    return <SplashScreen isLeaving={entryScreen === "splash-exit"} />;
+    return <SplashScreen isLeaving={entryScreen === "splash-exit"} theme={theme} onToggleTheme={toggleTheme} onOpenFaq={openFaq} />;
   }
   if (entryScreen === "account-selection") {
-    return <AccountSelectionScreen theme={theme} onToggleTheme={toggleTheme} onSelect={chooseAccount} />;
+    return <AccountSelectionScreen theme={theme} onToggleTheme={toggleTheme} onOpenFaq={openFaq} onSelect={chooseAccount} />;
+  }
+  if (entryScreen === "faq") {
+    return (
+      <div className="app-shell">
+        <header className="topbar">
+          <a className="brand" href="#" aria-label="CoolStop home" onClick={(event) => { event.preventDefault(); closeFaq(); }}>
+            <span className="brand-mark">c</span>
+            <span>coolstop<span className="brand-dot">.</span></span>
+          </a>
+          <div className="topbar-actions">
+            <button type="button" className="button button-outline faq-back-button" onClick={closeFaq}>← Back</button>
+            <FaqLink active onClick={openFaq} />
+            <ThemeToggleButton theme={theme} onToggle={toggleTheme} />
+          </div>
+        </header>
+        <FaqPage />
+        <footer className="page-footer">
+          <span><span className="brand-mark small">c</span> Cooler waits, clearer journeys.</span>
+          <span>Solar-powered · Rain-fed · Ad-funded</span>
+        </footer>
+      </div>
+    );
   }
 
   return (
@@ -549,6 +579,7 @@ function App() {
         </div>
         <div className="topbar-actions">
           <button type="button" className="button button-outline logout-button" onClick={logOut}>↪ Log out</button>
+          <FaqLink onClick={openFaq} />
           <ThemeToggleButton theme={theme} onToggle={toggleTheme} />
           <span className="avatar" aria-hidden="true">{role === "user" ? "U" : role === "infrastructure" ? "I" : "O"}</span>
         </div>
@@ -638,9 +669,18 @@ function ThemeToggleButton({ theme, onToggle }: { theme: "light" | "dark"; onTog
   );
 }
 
-function SplashScreen({ isLeaving }: { isLeaving: boolean }) {
+function SplashScreen({ isLeaving, theme, onToggleTheme, onOpenFaq }: {
+  isLeaving: boolean;
+  theme: "light" | "dark";
+  onToggleTheme: () => void;
+  onOpenFaq: () => void;
+}) {
   return (
     <main className={`entry-screen splash-screen${isLeaving ? " is-leaving" : ""}`} aria-label="CoolStop welcome screen">
+      <div className="splash-actions">
+        <FaqLink onClick={onOpenFaq} />
+        <ThemeToggleButton theme={theme} onToggle={onToggleTheme} />
+      </div>
       <div className="splash-content">
         <p className="splash-kicker"><span /> A COOLER KIND OF OUTDOOR SHELTER</p>
         <div className="splash-hero">
@@ -667,9 +707,10 @@ function SplashScreen({ isLeaving }: { isLeaving: boolean }) {
   );
 }
 
-function AccountSelectionScreen({ theme, onToggleTheme, onSelect }: {
+function AccountSelectionScreen({ theme, onToggleTheme, onOpenFaq, onSelect }: {
   theme: "light" | "dark";
   onToggleTheme: () => void;
+  onOpenFaq: () => void;
   onSelect: (role: Role) => void;
 }) {
   const accounts: { role: Role; label: string; icon: string; description: string }[] = [
@@ -685,7 +726,10 @@ function AccountSelectionScreen({ theme, onToggleTheme, onSelect }: {
           <span className="brand-mark">c</span>
           <span>coolstop<span className="brand-dot">.</span></span>
         </div>
-        <ThemeToggleButton theme={theme} onToggle={onToggleTheme} />
+        <div className="account-header-actions">
+          <FaqLink onClick={onOpenFaq} />
+          <ThemeToggleButton theme={theme} onToggle={onToggleTheme} />
+        </div>
       </header>
       <section className="account-selection">
         <p className="eyebrow">WELCOME TO COOLSTOP</p>
