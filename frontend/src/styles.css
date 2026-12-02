@@ -78,7 +78,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .faq-index a:hover { border-color: var(--orange); color: var(--orange-dark); }
 .faq-sections { display: grid; gap: 15px; }
 .faq-section { scroll-margin-top: 20px; padding: 0 22px 16px; border: 1px solid var(--line); border-radius: 15px; background: var(--surface); box-shadow: var(--shadow); }
-.faq-section > h2 { margin: 0; padding: 20px 0; border-bottom: 1px solid var(--line); font: 700 18px/1.35 "Manrope", sans-serif; letter-spacing: -.45px; }
+.faq-section > h2 { margin: 0; padding: 20px 0 17px; border-bottom: 1px solid var(--line); font: 700 18px/1.35 "Manrope", sans-serif; letter-spacing: -.45px; }
 .faq-list { display: grid; }
 .faq-item { padding: 14px 0; border-top: 1px solid var(--line); }
 .faq-item:first-child { padding-top: 14px; border-top: 0; }
@@ -327,7 +327,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .operations-list { overflow: visible; border: 0; background: transparent; box-shadow: none; display: grid; gap: 9px; }.ops-table-head { display: none; }.ops-row { position: relative; grid-template-columns: 1fr auto; gap: 10px; padding: 13px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }.ops-infra-name { grid-column: 1; }.ops-type { grid-column: 1; padding-left: 42px; margin-top: -8px; font-size: 8px; }.ops-condition { grid-column: 1; padding-left: 42px; }.ops-checks { grid-column: 2; grid-row: 1 / span 2; justify-self: end; }.ops-row > .status-pill { grid-column: 1; margin-left: 42px; }.row-action { grid-column: 2; grid-row: 3; }.workflow-banner { align-items: flex-start; flex-wrap: wrap; }.workflow-banner > div:nth-child(2) { min-width: calc(100% - 58px); }.workflow-banner .button { margin-left: 54px; }
   .deployment-steps { gap: 2px; }.deployment-steps button { gap: 4px; padding-right: 2px; padding-left: 2px; font-size: 7px; }.deployment-steps button > span { width: 19px; height: 19px; flex-basis: 19px; }
   .page-footer { padding: 14px 17px; font-size: 8px; }
-  .faq-section { padding: 0 15px 13px; }.faq-section > h2 { padding: 17px 0; }.faq-index { gap: 6px; }.faq-index a { padding: 7px 9px; font-size: 9px; }
+  .faq-section { padding: 0 15px 13px; }.faq-section > h2 { padding: 17px 0 14px; }.faq-index { gap: 6px; }.faq-index a { padding: 7px 9px; font-size: 9px; }
 }
 @media (max-width: 460px) {
   .deployment-steps { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; }.deployment-steps button { font-size: 8px; }.installation-meta, .deployment-evidence-content { grid-template-columns: 1fr; }.wizard-footer { justify-content: space-between; }.wizard-footer .modal-footnote { flex: 1 0 100%; }
