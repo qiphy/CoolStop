@@ -27,15 +27,15 @@ const faqSections: FaqSection[] = [
     faqs: [
       {
         question: "Why is heat a concern at construction sites?",
-        answer: "Subang's average afternoon high is 32–34 °C in every month. The appendix estimates about 10,000 people work on Sime Darby Property construction sites, and reports 56 heat-illness cases and two deaths in Malaysia from January to May 2026. Those national figures are context, not a count of incidents on SDP sites.",
+        answer: "Subang's average afternoon high is 32–34 °C in every month. An estimated 10,000 people work on Sime Darby Property construction sites, and 56 heat-illness cases and two deaths were reported in Malaysia from January to May 2026. Those national figures are context, not a count of incidents on SDP sites.",
       },
       {
         question: "Isn't a shaded rest area enough?",
-        answer: "Shade blocks direct sun, but the air can still be around 32–34 °C. The appendix describes current rest areas as often being tents or sheds with fans moving hot air; CoolStop is designed to add directed airflow and evaporative cooling where conditions allow.",
+        answer: "Shade blocks direct sun, but the air can still be around 32–34 °C. Current rest areas are often tents or sheds with fans moving hot air; CoolStop is designed to add directed airflow and evaporative cooling where conditions allow.",
       },
       {
         question: "What do workplace guidelines say?",
-        answer: "The appendix says DOSH's 2016 heat-stress guideline recommends controls such as shade and cooling areas, alongside work-rest breaks when heat risk is high. CoolStop is intended to support those measures, not replace an employer's safety duties or professional advice.",
+        answer: "DOSH's 2016 heat-stress guideline recommends controls such as shade and cooling areas, alongside work-rest breaks when heat risk is high. CoolStop is intended to support those measures, not replace an employer's safety duties or professional advice.",
       },
     ],
   },
@@ -45,15 +45,15 @@ const faqSections: FaqSection[] = [
     faqs: [
       {
         question: "Why start with construction sites?",
-        answer: "The proposal prioritises people doing heavy work outdoors, places CoolStop close to the work area, and identifies a potential payer: SDP would buy the unit and a contractor could rent it. The appendix estimates workers' quarters can be about 3 km, or a 40-minute walk, away.",
+        answer: "The proposal prioritises people doing heavy work outdoors, places CoolStop close to the work area, and identifies a potential payer: SDP would buy the unit and a contractor could rent it. Workers' quarters can be about 3 km, or a 40-minute walk, away.",
       },
       {
         question: "Why not start at the mall or a park?",
-        answer: "At Lakeside Mall's fountains, the team's field check recorded 78–82% humidity, where evaporative pads are less effective; shoppers can also enter the air-conditioned mall. The appendix places malls, parks, and EV Arena in a later, advertising- or sponsor-funded phase, after testing the construction-site use case.",
+        answer: "At Lakeside Mall's fountains, the team's field check recorded 78–82% humidity, where evaporative pads are less effective; shoppers can also enter the air-conditioned mall. Malls, parks, and EV Arena are planned for a later, advertising- or sponsor-funded phase, after testing the construction-site use case.",
       },
       {
         question: "Where will the first unit go?",
-        answer: "The proposed pilot site is subject to confirmation with SDP's project team and site-safety approvals. The appendix plans a site visit and agreement on the location and pass marks before installation.",
+        answer: "The proposed pilot site is subject to confirmation with SDP's project team and site-safety approvals. The plan includes a site visit and agreement on the location and pass marks before installation.",
       },
     ],
   },
@@ -63,7 +63,7 @@ const faqSections: FaqSection[] = [
     faqs: [
       {
         question: "How much does the pilot unit cost?",
-        answer: "The appendix estimates RM57,121 for the 24-seat pilot unit, including its equipment, initial site work, checks, 90 days of service, and a 15% contingency. It estimates RM40,074 for each later unit. These are preliminary modelled costs; several items still need supplier quotations.",
+        answer: "The estimated cost is RM57,121 for the 24-seat pilot unit, including its equipment, initial site work, checks, 90 days of service, and a 15% contingency. Each later unit is estimated at RM40,074. These are preliminary modelled costs; several items still need supplier quotations.",
       },
       {
         question: "What are the expected ongoing costs?",
@@ -71,15 +71,15 @@ const faqSections: FaqSection[] = [
       },
       {
         question: "Is the proposed RM2,400 monthly contractor rent proven?",
-        answer: "No. RM2,400 per month is an untested business-model assumption. At the model's 100-worker assumption, the appendix estimates that a 1.1% productivity gain would offset the rent; neither the rent nor that productivity effect has been validated by the pilot.",
+        answer: "No. RM2,400 per month is an untested business-model assumption. With an assumed 100 workers, a 1.1% productivity gain would offset the rent in the model; neither the rent nor that productivity effect has been validated by the pilot.",
       },
       {
         question: "What happens if the unit is not rented full time?",
-        answer: "The financial scenarios are sensitive to utilisation. At 75% rental utilisation, the appendix models a 3.8-year payback for the pilot unit and 2.7 years for later units. It estimates zero net present value at about 57% utilisation for the pilot and 47% for later units, using its stated eight-year life and 8% discount rate.",
+        answer: "The financial scenarios are sensitive to utilisation. At 75% rental utilisation, the model projects a 3.8-year payback for the pilot unit and 2.7 years for later units. It estimates zero net present value at about 57% utilisation for the pilot and 47% for later units, using an eight-year life and 8% discount rate.",
       },
       {
         question: "How would the project expand beyond the pilot?",
-        answer: "The appendix proposes considering five further units only if every pilot pass mark is met. A later advertising-funded phase is also proposed, but advertiser interest is preliminary: interviews and interest scores are not bookings or proof of demand at Elmina.",
+        answer: "The plan proposes considering five further units only if every pilot pass mark is met. A later advertising-funded phase is also proposed, but advertiser interest is preliminary: interviews and interest scores are not bookings or proof of demand at Elmina.",
       },
     ],
   },
@@ -89,7 +89,7 @@ const faqSections: FaqSection[] = [
     faqs: [
       {
         question: "How long is the pilot, and what happens?",
-        answer: "The plan is a 90-day test: install and commission the unit, review results at day 30, move it to a second site around the middle of the pilot, and report again at day 90. The appendix's proposed schedule assumes site access, dates, and targets are agreed with SDP.",
+        answer: "The plan is a 90-day test: install and commission the unit, review results at day 30, move it to a second site around the middle of the pilot, and report again at day 90. The schedule assumes site access, dates, and targets are agreed with SDP.",
       },
       {
         question: "What would count as a successful pilot?",
@@ -97,7 +97,7 @@ const faqSections: FaqSection[] = [
       },
       {
         question: "What if a pass mark is missed?",
-        answer: "The appendix says a missed mark should be reported, then the team and SDP decide whether to fix the issue or stop. SDP retains the data either way; the proposal does not treat an unmet target as a success.",
+        answer: "A missed mark should be reported, then the team and SDP decide whether to fix the issue or stop. SDP retains the data either way; the proposal does not treat an unmet target as a success.",
       },
       {
         question: "How will the team measure comfort and use?",
@@ -111,7 +111,7 @@ const faqSections: FaqSection[] = [
     faqs: [
       {
         question: "How much cooler should it feel?",
-        answer: "An ASHRAE 55 comfort calculation in the appendix estimates 30.0 °C perceived conditions in CoolStop versus 34.7 °C in plain shade, for its stated assumptions (33 °C, 60% humidity, seated and lightly clothed). This is a calculation, not a measured health outcome or a promise for every day.",
+        answer: "An ASHRAE 55 comfort calculation estimates 30.0 °C perceived conditions in CoolStop versus 34.7 °C in plain shade, assuming 33 °C, 60% humidity, and a seated, lightly clothed person. This is a calculation, not a measured health outcome or a promise for every day.",
       },
       {
         question: "What has been measured, and what is still modelled?",
@@ -119,11 +119,11 @@ const faqSections: FaqSection[] = [
       },
       {
         question: "Does the evaporative cooling work in humid weather?",
-        answer: "It works best when the air can absorb more moisture. The proposed controller runs the water pump only when its model predicts at least a 2 °C drop; otherwise, it uses fan-only mode, so people still get shade and a breeze. The appendix estimates about 3–5 °C cooler outlet air on hot afternoons, but around 1–2 °C on very humid conditions.",
+        answer: "It works best when the air can absorb more moisture. The proposed controller runs the water pump only when its model predicts at least a 2 °C drop; otherwise, it uses fan-only mode, so people still get shade and a breeze. The model estimates about 3–5 °C cooler outlet air on hot afternoons, but around 1–2 °C on very humid conditions.",
       },
       {
         question: "Is CoolStop the same as air-conditioning?",
-        answer: "No. It is an open-air shaded rest area with directed airflow and evaporative cooling when suitable. The appendix's comfort calculation estimates a closed 25 °C air-conditioned room feels cooler than CoolStop.",
+        answer: "No. It is an open-air shaded rest area with directed airflow and evaporative cooling when suitable. The comfort calculation estimates a closed 25 °C air-conditioned room feels cooler than CoolStop.",
       },
     ],
   },
@@ -137,7 +137,7 @@ const faqSections: FaqSection[] = [
       },
       {
         question: "Does it need tap water?",
-        answer: "The design collects rainwater from the roof. Its model estimates 66.2 m³ collected and 62.6 m³ used in a normal year, with 910 L of storage across two tanks. The margin is small, so the appendix says the site may need to top up by hose during a long dry spell; the pilot will measure actual use.",
+        answer: "The design collects rainwater from the roof. The model estimates 66.2 m³ collected and 62.6 m³ used in a normal year, with 910 L of storage across two tanks. The margin is small, so the site may need to top up by hose during a long dry spell; the pilot will measure actual use.",
       },
       {
         question: "How are electrical and water risks addressed?",
@@ -145,7 +145,7 @@ const faqSections: FaqSection[] = [
       },
       {
         question: "How will the structure stay stable?",
-        answer: "The preliminary design uses six 960 kg precast ballast blocks. The appendix gives calculated safety ratios for wind uplift, tipping, and sliding, but explicitly says a Professional Engineer must confirm the wind zone, design coefficients, bolts, and connections before installation.",
+        answer: "The preliminary design uses six 960 kg precast ballast blocks. Calculated safety ratios cover wind uplift, tipping, and sliding, but a Professional Engineer must confirm the wind zone, design coefficients, bolts, and connections before installation.",
       },
       {
         question: "Does the system record workers?",
@@ -167,11 +167,11 @@ const faqSections: FaqSection[] = [
       },
       {
         question: "What safety steps apply during installation?",
-        answer: "The appendix calls for a site-approved lifting plan and permit, a fenced work zone and banksman, no one under suspended loads, suitable PPE, and electrical work by a competent person. Panels are lifted by boom lift or crane, and not during gusts above the plan's 7 m/s limit.",
+        answer: "The installation plan calls for a site-approved lifting plan and permit, a fenced work zone and banksman, no one under suspended loads, suitable PPE, and electrical work by a competent person. Panels are lifted by boom lift or crane, and not during gusts above the plan's 7 m/s limit.",
       },
       {
         question: "Can the unit be moved to another site?",
-        answer: "Yes. The modular design targets removal in about four hours and installation at the next site in one day. The appendix estimates about 80% of the build cost is movable hardware; pads and filters need replacement.",
+        answer: "Yes. The modular design targets removal in about four hours and installation at the next site in one day. About 80% of the build cost is estimated to be movable hardware; pads and filters need replacement.",
       },
     ],
   },
@@ -181,7 +181,7 @@ const faqSections: FaqSection[] = [
     faqs: [
       {
         question: "Where do the figures in this FAQ come from?",
-        answer: "They are drawn from the CoolStop appendix's field checks, prototype test, calculations, simulations, cost model, and pilot plan. The appendix's “Where each number comes from” page labels figures by evidence type. Estimates and targets above are described as such rather than presented as proven outcomes.",
+        answer: "They are drawn from the CoolStop team's field checks, prototype test, calculations, simulations, cost model, and pilot plan. Figures are identified by evidence type, and estimates and targets are described as such rather than presented as proven outcomes.",
       },
     ],
   },
@@ -197,7 +197,7 @@ const sourceList = [
   "MS 1553:2002, Code of Practice on Wind Loading for Building Structures",
   "Energy Commission solar PV guidance, Electricity Regulations 1994, IEC 60364 and BOWEC Regulations 1986",
   "Personal Data Protection Act 2010 (Malaysia)",
-  "CoolStop team's field checks, prototype test, models, cost sheet and pilot plan (appendix, 2026)",
+  "CoolStop team's field checks, prototype test, models, cost sheet and pilot plan (2026)",
 ];
 
 export default function FaqPage() {
@@ -207,7 +207,7 @@ export default function FaqPage() {
         <div>
           <p className="eyebrow">COOLSTOP · HELP & INFORMATION</p>
           <h1>Frequently Asked Questions</h1>
-          <p className="heading-description">Straight answers about the problem, the pilot, and what the appendix's evidence does — and does not — show.</p>
+          <p className="heading-description">Straight answers about the problem, the pilot, and what the available evidence does — and does not — show.</p>
         </div>
       </div>
       <nav className="faq-index" aria-label="FAQ sections">
