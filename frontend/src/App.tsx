@@ -832,12 +832,14 @@ function SelectedStopCard({ item, distance }: { item?: Infrastructure; distance:
 
 function InteractiveShelterModel({ variant = "dashboard" }: { variant?: "dashboard" | "splash" }) {
   const [showCoolingSystem, setShowCoolingSystem] = useState(false);
+  const [autoRotate, setAutoRotate] = useState(false);
   const [modelReady, setModelReady] = useState(false);
   const [modelError, setModelError] = useState("");
   const stageRef = useRef<HTMLDivElement>(null);
   const modelRef = useRef<Group | null>(null);
   const systemRef = useRef<Group | null>(null);
   const showCoolingSystemRef = useRef(showCoolingSystem);
+  const autoRotateRef = useRef(autoRotate);
   const drag = useRef<{ pointerId: number; clientX: number; clientY: number } | null>(null);
 
   useEffect(() => {
@@ -1069,9 +1071,9 @@ function InteractiveShelterModel({ variant = "dashboard" }: { variant?: "dashboa
         let animationTime = 0;
         let previousFrameTime: number | null = null;
         renderer.setAnimationLoop((time) => {
+          const delta = previousFrameTime === null ? 0 : Math.min((time - previousFrameTime) / 1000, 0.05);
+          previousFrameTime = time;
           if (variant === "splash" && !reduceMotion) {
-            const delta = previousFrameTime === null ? 0 : Math.min((time - previousFrameTime) / 1000, 0.05);
-            previousFrameTime = time;
             animationTime += delta;
             const entranceProgress = Math.min(animationTime / 0.65, 1);
             model.scale.setScalar(0.01 + 0.99 * (1 - (1 - entranceProgress) ** 3));
@@ -1081,6 +1083,8 @@ function InteractiveShelterModel({ variant = "dashboard" }: { variant?: "dashboa
               camera.position.copy(cameraTarget).addScaledVector(cameraOffset, zoom);
               camera.lookAt(cameraTarget);
             }
+          } else if (variant === "dashboard" && autoRotateRef.current && !drag.current) {
+            model.rotation.y += delta * 0.72;
           }
           renderer.render(scene, camera);
         });
@@ -1124,6 +1128,10 @@ function InteractiveShelterModel({ variant = "dashboard" }: { variant?: "dashboa
     showCoolingSystemRef.current = showCoolingSystem;
     if (systemRef.current) systemRef.current.visible = showCoolingSystem;
   }, [showCoolingSystem]);
+
+  useEffect(() => {
+    autoRotateRef.current = autoRotate;
+  }, [autoRotate]);
 
   const rotateModel = (amount: number) => {
     if (modelRef.current) modelRef.current.rotation.y += amount;
@@ -1174,6 +1182,14 @@ function InteractiveShelterModel({ variant = "dashboard" }: { variant?: "dashboa
       {variant === "dashboard" && (
         <div className="model-controls">
           <span>Drag to rotate</span>
+          <button
+            type="button"
+            className="auto-rotate-toggle"
+            aria-pressed={autoRotate}
+            onClick={() => setAutoRotate((enabled) => !enabled)}
+          >
+            Auto-rotate
+          </button>
           <div>
             <button type="button" aria-label="Rotate shelter left" onClick={() => rotateModel(-Math.PI / 6)}>↶</button>
             <button type="button" aria-label="Rotate shelter right" onClick={() => rotateModel(Math.PI / 6)}>↷</button>
